@@ -1,0 +1,120 @@
+/* Requisito: Importar variables desde un archivo aparte */
+@import url('./variables.css');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: var(--transition-smooth);
+}
+
+/* ===================================================
+   REQUISITO: GRID DE 1.ER NIVEL (3 Columnas > 700px)
+   =================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-main);
+  max-width: 1200px;
+  width: 100%;
+
+  /* Requisito: Uso de CSS Anidado */
+  & .bento-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-main);
+  }
+}
+
+/* ===================================================
+   ESTILOS GENERALES DE TARJETAS Y ANIMACIÓN HOVER
+   =================================================== */
+.bento-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: var(--padding-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: var(--transition-smooth);
+  overflow: hidden;
+
+  /* Requisito: Animación / Transición sutil al pasar el ratón */
+  &:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 24px var(--shadow-hover);
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ===================================================
+   REQUISITO: GRID DE 2.º NIVEL (Grids Anidados)
+   =================================================== */
+
+/* Ejemplo 1: Grid anidado interno de 2 columnas */
+.grid-nested-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-nested);
+
+  /* Celdas con tamaños distintos ocupando celdas específicas */
+  & .cell-full {
+    grid-column: 1 / -1; /* Ocupa todas las columnas de la fila */
+  }
+
+  & .cell-half {
+    grid-column: span 1;
+  }
+}
+
+/* Ejemplo 2: Grid anidado interno con fila de acento/badge */
+.badge-highlight {
+  background-color: var(--accent-green);
+  color: #000;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* Estilos de Tipografía Bento */
+.stat-large {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.title-blue {
+  color: var(--accent-color);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* ===================================================
+   REQUISITO: MEDIA QUERY POR DEBAJO DE 700PX
+   =================================================== */
+@media (max-width: 700px) {
+  .bento-grid {
+    /* Las 3 columnas pasan a verse una debajo de otra */
+    grid-template-columns: 1fr;
+  }
+}

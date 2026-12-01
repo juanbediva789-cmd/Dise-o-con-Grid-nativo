@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño Bento Grid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CONTENEDOR PRINCIPAL: Grid de 1.er Nivel (3 Columnas) -->
+  <main class="bento-grid">
+
+    <!-- COLUMNA 1 -->
+    <div class="bento-column">
+      
+      <!-- Tarjeta con Grid Anidado de 2.º Nivel -->
+      <article class="bento-card grid-nested-2col">
+        <div class="cell-full">
+          <p class="stat-label">Up to</p>
+          <h2 class="stat-large"><span class="badge-highlight">21 hours</span> battery life</h2>
+        </div>
+        <div class="cell-half">
+          <p class="stat-label">Up to</p>
+          <p class="stat-large">2x</p>
+          <p class="stat-label">faster storage</p>
+        </div>
+        <div class="cell-half">
+          <p class="stat-label">Up to</p>
+          <p class="stat-large">11x</p>
+          <p class="stat-label">faster ML</p>
+        </div>
+      </article>
+
+      <article class="bento-card">
+        <h3 style="margin-bottom: 10px;">Liquid Retina XDR</h3>
+        <p style="color: var(--text-secondary);">The best display ever in a laptop.</p>
+      </article>
+
+    </div>
+
+    <!-- COLUMNA 2 -->
+    <div class="bento-column">
+      
+      <!-- Tarjeta con Grid Anidado -->
+      <article class="bento-card grid-nested-2col">
+        <div class="cell-half" style="text-align: center;">
+          <p class="stat-label">Up to</p>
+          <p class="stat-large">3.7x</p>
+          <p class="stat-label">faster CPU</p>
+        </div>
+        <div class="cell-half" style="text-align: center;">
+          <p class="stat-label">Six-speaker</p>
+          <h3 style="font-size: 1.2rem; margin: 8px 0;">sound system</h3>
+          <p class="stat-label">with spatial audio</p>
+        </div>
+        <div class="cell-full" style="text-align: center; margin-top: 15px;">
+          <p class="stat-label">Up to</p>
+          <p class="stat-large">13x</p>
+          <p class="stat-label">faster graphics</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- COLUMNA 3 -->
+    <div class="bento-column">
+      
+      <article class="bento-card">
+        <h2 class="title-blue">Advanced thermal architecture</h2>
+      </article>
+
+      <!-- Tarjeta con Grid Anidado Interno con celdas de varios tamaños -->
+      <article class="bento-card grid-nested-2col">
+        <div class="cell-half">
+          <p class="stat-label">Up to</p>
+          <p class="stat-large" style="font-size: 2.5rem;">8TB</p>
+          <p class="stat-label">storage</p>
+        </div>
+        <div class="cell-half">
+          <p class="stat-label">Up to</p>
+          <p class="stat-large" style="font-size: 2.5rem;">64GB</p>
+          <p class="stat-label">memory</p>
+        </div>
+        <div class="cell-full" style="margin-top: 10px;">
+          <p class="stat-label">ProMotion Technology</p>
+          <p class="stat-large" style="font-size: 2rem;">1080p</p>
+          <p class="stat-label">FaceTime HD camera</p>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
